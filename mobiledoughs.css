@@ -1,0 +1,41 @@
+.hero-section {
+    background-image: url('bg.png');
+}
+
+.hero-text {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    margin-top: 60px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-width: 0.15rem;
+    font-size: 1.2rem;
+    margin-right: 0;
+}
+
+.cookie-card {
+    height: 500px;
+}
+
+.decor-left {
+    display: none;
+}
+
+.decor-right {
+    width: 800px;
+    height: 800px;
+    top: auto;
+    bottom: -290px;
+    right: -239px;
+    transform: none;
+}
