@@ -1,3 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: light only;
+}
+
 a {
     text-decoration: none;
 } 
@@ -11,17 +17,45 @@ a {
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: #4A3525;
+    background-color: #FFF8EE;
     overflow-x: hidden;
+}
+
+/* ================= REUSABLE GLASS PILL BADGE ================= */
+.section-pill-badge {
+    text-align: center;
+    margin: 0 auto 18px;
+    padding: 14px 40px;
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(92, 58, 33, 0.09);
+    width: fit-content;
+}
+
+.pill-eyebrow {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #8C6244;
+    margin-bottom: 3px;
+    text-transform: uppercase;
 }
 
 .section-title {
     font-family: 'Kalnia', serif;
-    font-size: 2.2rem;
+    font-size: 2.6rem;
     color: #4A321A;
-    font-weight: 500;
-    margin-bottom: -20px;
+    font-weight: 600;
+    margin-bottom: 0;
+    line-height: 1.15;
 }
 
+/* ================= HERO SECTION ================= */
 .hero-section {
     width: 100%;
     min-height: 100vh;
@@ -32,6 +66,7 @@ body {
     align-items: center;
     text-align: center;
     position: relative;
+    z-index: 5;
     background-image: url('home5.png');
     background-size: cover;
     background-position: center;
@@ -42,6 +77,30 @@ body {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
     background-color: rgba(0, 0, 0, 0.4);
+}
+
+.brand-badge {
+    position: absolute;
+    top: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 10px 30px;
+    background: rgba(255, 248, 238, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 228, 196, 0.45);
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.brand-title {
+    color: bisque;
+    font-family: 'Kalnia', serif;
+    font-size: clamp(1.1rem, 5vw, 1.55rem);
+    font-weight: 500;
+    margin-bottom: 0;
+    white-space: nowrap;
 }
 
 .hero-content {
@@ -56,21 +115,8 @@ body {
     font-family: 'Kalnia', serif;
     font-size: 4rem;   
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.05;
     margin-bottom: 50px;
-}
-
-.brand-title {
-    color: bisque;
-    font-family: 'Kalnia', serif;
-    font-size: clamp(1.1rem, 5.5vw, 1.8rem);
-    font-weight: 400;
-    position: absolute;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-bottom: 0;
-    white-space: nowrap;
 }
 
 .social-icons a {
@@ -87,235 +133,259 @@ body {
     transition: 0.3s ease;
 }
 
+.social-icons a:last-child {
+    margin-right: 0;
+}
+
 .social-icons a:hover {
     background-color: #5D3325;
-    color: bisque(255, 255, 255);
+    color: #FFFFFF;
     box-shadow: 0 0 2rem bisque;
     transform: translateY(-0.5rem);
 }
 
-
+/* ================= COOKIES SECTION (FLOATING GLASS CARD) ================= */
 .cookies-section {
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 60px 50px 100px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background-color: #FDFBF7;
+    position: relative;
+    z-index: 1;
+    background-color: #FFF8EE;
     background-image: repeating-linear-gradient(
         90deg,
-        #F5E6D3 0px,
-        #F5E6D3 55px,
-        #FDFBF7 55px,
-        #FDFBF7 110px
+        #EBD5BE 0px,
+        #EBD5BE 55px,
+        #FFF8EE 55px,
+        #FFF8EE 110px
     );
-    } 
+} 
+
+.cookies-section .section-pill-badge,
+.cookies-grid {
+    position: relative;
+    z-index: 5;
+}
 
 .cookies-grid {
-    padding-top: 50px;
-    padding-bottom: 100px;
-    padding-left: 50px;
-    padding-right: 50px;
+    padding: 25px 10px 30px;
     display: flex;
-    gap: 15px;
+    gap: 28px;
     overflow-x: auto; 
-    padding-bottom: 15px;
     scroll-snap-type: x mandatory;
 }
 
 .cookie-card {
-    flex: 0 0 75%; 
+    flex: 0 0 310px;
     scroll-snap-align: start;
-    background-color: #1A1A1A; 
-    border-radius: 16px;
-    height: 320px;
-    position: relative;
-    padding: 15px;
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 12px 30px rgba(92, 58, 33, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-.cookie-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 130px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
-    z-index: 1;
-    border-radius: 16px 16px 0 0;
-}
-
-.cookie-image-placeholder {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 16px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-}
-
-.cookie-overlay-text {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    z-index: 2;
-    max-width: 80%;
+.cookie-header {
+    text-align: left;
 }
 
 .cookie-name {
     font-family: 'Kalnia', serif;
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     font-weight: 600;
-    color: #FFFFFF;
-    line-height: 1.2;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5); 
+    color: #4A321A;
+    line-height: 1.25;
+    margin-bottom: 4px;
 }
 
 .cookie-desc {
-    font-size: 0.85rem;
-    color: #F5E6D3;
+    font-size: 0.9rem;
+    color: #7A583E;
     line-height: 1.4;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
 }
 
+.cookie-img-wrapper {
+    width: 100%;
+    height: 400px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(92, 58, 33, 0.12);
+}
+
+.cookie-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.cookie-card:hover .cookie-image {
+    transform: scale(1.05);
+}
+
+.cookie-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cookie-price {
+    color: #4A321A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
 
 .order-btn {
     display: block;
     text-align: center;
     text-decoration: none;
     width: 100%;
-    padding: 10px;
-    background-color: #FFFFFF;
+    padding: 12px;
+    background-color: #5C3A21;
     border: none;
-    border-radius: 20px;
+    border-radius: 24px;
     font-weight: 600;
-    color: #1A1A1A;
-    font-size: 0.9rem;
+    color: #FFF8EE;
+    font-size: 0.95rem;
     cursor: pointer;
-    position: relative;
-    z-index: 2;
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .order-btn:hover {
-    transform: scale(1.08);
-    background-color: #F5E6D3;
+    transform: scale(1.03);
+    background-color: #432815;
 }
 
-.desktop-only {
-    display: none; 
-}
-
-.cookie-bottom {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.testi-card {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-    background-color: #FFFFFF;
-    border-radius: 16px;
-    padding: 25px 20px;
-    scroll-snap-align: start;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    flex: 0 0 180px;
-    height: 220px;
-    font: 1.1rem 'Playfair Display', sans-serif;
-}
-
-.testi-card.reveal {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-}
-
-.cookie-price {
-    color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-}
-
+/* ================= HOW IT'S MADE SECTION (SEAMLESS TANPA NUMPUK) ================= */
 .how-made-section {
     min-height: 100vh;
-    padding: 40px 20px;
-    background-color: #F5E6D3;
+    padding: 130px 20px;
+    background-color: #EBD5BE;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
+    z-index: 2;
 }
 
 .how-made-container {
     position: relative;
     text-align: center;
-    
+    width: 100%;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .how-made-image {
     position: absolute;
-    top: 50%;
-    width: 220px;
-    height: 220px;
+    width: 1050px;
+    height: 1050px;
     object-fit: cover;
     border-radius: 50%;
-    transform: translateY(-50%);
-    z-index: 1;
-    width: 940px;
-    height: 940px;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 3;
 }
 
-.decor-left {
-    left: -500px;
+/* Menyembul halus di area garis-garis kosong tanpa menyentuh kartu produk */
+.decor-top-left {
+    top: -390px;
+    left: -420px;
+    transform: rotate(-15deg);
 }
 
-.decor-right {
-    right: -500px;
+/* Menyembul halus di area atas testimoni tanpa menabrak kotak testimoni */
+.decor-bottom-right {
+    bottom: -390px;
+    right: -420px;
+    transform: rotate(165deg);
 }
 
 .how-made-content {
     position: relative;
-    z-index: 2;
+    z-index: 10;
+    width: 100%;
 }
 
 .text-box {
-    background-color: rgba(140, 109, 88, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px); /* buat Safari */
-    color: #FFFFFF;
-    padding: 30px 20px;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    line-height: 1.7;
+    background-color: rgba(92, 58, 33, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FFF8EE;
+    padding: 36px 38px;
+    border-radius: 26px;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    margin: 20px auto 0;
-    max-width: 350px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    max-width: 500px;
+    margin: 12px auto 0;
+    max-width: 540px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 14px 32px rgba(74, 50, 26, 0.18);
+    text-align: center;
 }
 
+.story-lead {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #FFF8EE;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.24);
+}
 
+.story-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pillar-item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.12);
+}
+
+.pillar-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.pillar-item strong {
+    display: block;
+    font-family: 'Kalnia', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+}
+
+/* ================= TESTIMONIALS SECTION ================= */
 .testimonials-baker-section {
     min-height: 100vh;
-    padding: 80px 50px;
-    background-color: #FDFBF7;
+    padding: 120px 50px 80px;
+    background-color: #FFF8EE;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonials-top,
+.testimonial-cards-row2 {
+    position: relative;
+    z-index: 5;
 }
 
 .testimonials-top {
@@ -325,14 +395,29 @@ body {
     width: 100%;
 }
 
+.testi-title-badge {
+    flex-shrink: 0;
+    width: 240px;
+    height: 220px;
+    padding: 28px 24px;
+    background: rgba(235, 213, 190, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid #EBD5BE;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(92, 58, 33, 0.08);
+}
+
 .section-title-serif {
-    flex-shrink: 0;   
-    width: 220px;      
     font-family: 'Kalnia', serif;
     font-style: italic;
     font-size: 2rem;
-    color: #6E4A3C;
+    color: #4A321A;
     line-height: 1.2;
+    margin-top: 4px;
 }
 
 .testimonial-cards {
@@ -346,10 +431,30 @@ body {
     margin: -20px -15px 0 -15px; 
 }
 
+/* Kartu testimoni diberi warna krem hangat tipis */
+.testi-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    background-color: #F6EAE0;
+    border: 1.5px solid #E4CEB8;
+    border-radius: 20px;
+    padding: 25px 20px;
+    scroll-snap-align: start;
+    box-shadow: 0 4px 15px rgba(92, 58, 33, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    flex: 0 0 210px;
+    height: 220px;
+}
+
+.testi-card.reveal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
 .quote-mark {
     font-family: 'Kalnia', serif;
     font-size: 2.5rem;
-    color: #D9C4A9;
+    color: #B89372;
     line-height: 1;
     display: block;
     margin-bottom: 8px;
@@ -372,19 +477,19 @@ body {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding: 20px 15px 25px 15px;
-    margin: 0 -15px 0 -15px;
-    margin-top: 30px;
+    margin: 30px -15px 0 -15px;
 }
-
 
 @media (hover: hover) and (pointer: fine) {
     .cookie-card:hover {
-        transform: scale(1.05) translateY(-8px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(92, 58, 33, 0.2);
+        background: rgba(255, 255, 255, 0.72);
     }
 
     .testi-card:hover {
-        transform: scale(1.03) translateY(-8px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(92, 58, 33, 0.14);
+        background-color: #F1E1D3;
     }
 }
