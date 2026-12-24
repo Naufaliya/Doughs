@@ -515,14 +515,6 @@ img {
     font-size: 1.15rem;
 }
 
-.bundle-saving {
-    margin-left: auto;
-    color: var(--accent);
-    font-size: 0.7rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
 .bundle-add-button {
     margin-top: 14px;
 }
