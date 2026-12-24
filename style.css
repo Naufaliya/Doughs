@@ -48,7 +48,7 @@ body::before {
     background:
         linear-gradient(rgb(32 27 23 / 90%), rgb(32 27 23 / 90%)),
         url("doughs.jpeg") center / cover no-repeat;
-    background-attachment: fixed, fixed;
+    background-attachment: scroll;
     content: "";
     pointer-events: none;
 }
