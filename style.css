@@ -434,18 +434,19 @@ img {
     margin-top: 66px;
 }
 
-.bundle-section-heading {
-    margin-bottom: 24px;
+.bundles-block .bundle-section-heading {
+    margin-bottom: 16px;
 }
 
 .bundle-section-heading .eyebrow {
-    margin-bottom: 12px;
+    margin: 0;
 }
 
 .bundles-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
+    padding-top: 20px;
     gap: 20px;
 }
 
@@ -1354,7 +1355,7 @@ img {
         gap: 14px;
         overflow-x: auto;
         overflow-y: hidden;
-        padding: 10px 16px 18px;
+        padding: 20px 16px 18px;
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scrollbar-color: var(--line) transparent;
