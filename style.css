@@ -302,6 +302,14 @@ img {
     padding-bottom: 118px;
 }
 
+.cookies-section > .section-heading {
+    margin-bottom: 16px;
+}
+
+.cookies-section > .section-heading .eyebrow {
+    margin: 16px 0 0;
+}
+
 .section-heading {
     display: flex;
     margin-bottom: 36px;
