@@ -140,6 +140,67 @@
                 </article>
 
             </div>
+
+            <div class="bundles-block">
+                <div class="section-heading bundle-section-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-rule"></span> BUNDLES TO SHARE</p>
+                        <h2 id="bundles-title">A little more to love.</h2>
+                    </div>
+                </div>
+                <div class="bundles-grid" role="region" aria-label="Cookie bundles. Scroll horizontally to explore all three packages." tabindex="0">
+                    <article class="bundle-card" data-bundle-id="pantry-picks" data-price="22000" data-order-details="2 Original + 1 Pantry Special. Choose the Pantry Special flavour on WhatsApp: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.">
+                        <div class="bundle-image-frame">
+                            <img class="bundle-image" src="bundle-pantry-picks.jpg" alt="Pantry Picks cookie bundle illustration" width="622" height="360" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bundle-details">
+                            <h3 class="bundle-name">Pantry Picks</h3>
+                            <p class="bundle-contents">2 Original + 1 Pantry Special</p>
+                            <p class="bundle-flavours">Choose a Pantry Special: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.</p>
+                            <div class="bundle-pricing">
+                                <span class="bundle-original-price">Rp24.000</span>
+                                <strong class="bundle-price">Rp22.000</strong>
+                                <span class="bundle-saving">Save Rp2.000</span>
+                            </div>
+                            <button class="add-button bundle-add-button" type="button" data-add-to-cart aria-label="Add Pantry Picks bundle to bag"><span>Add bundle to bag</span></button>
+                        </div>
+                    </article>
+
+                    <article class="bundle-card" data-bundle-id="sweet-stash" data-price="31000" data-order-details="2 Original + 2 Pantry Specials. Choose the Pantry Special flavours on WhatsApp: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.">
+                        <div class="bundle-image-frame">
+                            <img class="bundle-image" src="bundle-sweet-stash.jpg" alt="Sweet Stash cookie bundle illustration" width="622" height="360" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bundle-details">
+                            <h3 class="bundle-name">Sweet Stash</h3>
+                            <p class="bundle-contents">2 Original + 2 Pantry Specials</p>
+                            <p class="bundle-flavours">Choose Pantry Special flavours: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.</p>
+                            <div class="bundle-pricing">
+                                <span class="bundle-original-price">Rp33.000</span>
+                                <strong class="bundle-price">Rp31.000</strong>
+                                <span class="bundle-saving">Save Rp2.000</span>
+                            </div>
+                            <button class="add-button bundle-add-button" type="button" data-add-to-cart aria-label="Add Sweet Stash bundle to bag"><span>Add bundle to bag</span></button>
+                        </div>
+                    </article>
+
+                    <article class="bundle-card" data-bundle-id="pantry-specials" data-price="41000" data-order-details="1 Original + 4 Pantry Specials. Choose the Pantry Special flavours on WhatsApp: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.">
+                        <div class="bundle-image-frame">
+                            <img class="bundle-image" src="bundle-pantry-specials.jpg" alt="Pantry Specials cookie bundle illustration" width="622" height="360" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bundle-details">
+                            <h3 class="bundle-name">Pantry Specials</h3>
+                            <p class="bundle-contents">1 Original + 4 Pantry Specials</p>
+                            <p class="bundle-flavours">Choose Pantry Special flavours: Red Velvet, Oreo Chocookies, Matcha, or Double Choco.</p>
+                            <div class="bundle-pricing">
+                                <span class="bundle-original-price">Rp43.500</span>
+                                <strong class="bundle-price">Rp41.000</strong>
+                                <span class="bundle-saving">Save Rp2.500</span>
+                            </div>
+                            <button class="add-button bundle-add-button" type="button" data-add-to-cart aria-label="Add Pantry Specials bundle to bag"><span>Add bundle to bag</span></button>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
         <section class="testimonials-section section-wrap" id="kind-words" aria-labelledby="reviews-title">
@@ -234,16 +295,17 @@
     <div class="cart-toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
     <script>
-        const productCards = [...document.querySelectorAll('.cookie-card')];
-        const products = new Map(productCards.map(card => [
-            card.dataset.productId,
-            {
-                id: card.dataset.productId,
-                name: card.querySelector('.cookie-name').textContent.trim(),
+        const productCards = [...document.querySelectorAll('.cookie-card, .bundle-card')];
+        const products = new Map(productCards.map(card => {
+            const id = card.dataset.productId || card.dataset.bundleId;
+            return [id, {
+                id,
+                name: card.querySelector('.cookie-name, .bundle-name').textContent.trim(),
                 price: Number(card.dataset.price),
-                image: card.querySelector('img').getAttribute('src')
-            }
-        ]));
+                image: card.querySelector('.cookie-image-frame > img, .bundle-image').getAttribute('src'),
+                orderDetails: card.dataset.orderDetails || ''
+            }];
+        }));
         const cart = new Map();
         const cartDialog = document.querySelector('#cart-dialog');
         const cartItems = document.querySelector('#cart-items');
@@ -287,6 +349,12 @@
                 const price = document.createElement('span');
                 price.textContent = formatPrice(product.price * quantity);
                 details.append(name, price);
+                if (product.orderDetails) {
+                    const contents = document.createElement('span');
+                    contents.className = 'cart-item-note';
+                    contents.textContent = product.orderDetails;
+                    details.append(contents);
+                }
 
                 const controls = document.createElement('div');
                 controls.className = 'quantity-controls';
@@ -327,17 +395,24 @@
                     const product = products.get(id);
                     return `${product.name} x${quantity} — ${formatPrice(product.price * quantity)}`;
                 });
-                const message = `Halo, saya mau pesan cookies:\n\n${order.join('\n')}\n\nSubtotal: ${formatPrice(subtotal)}`;
+                const bundleNotes = entries
+                    .filter(([id]) => products.get(id).orderDetails)
+                    .map(([id, quantity]) => {
+                        const product = products.get(id);
+                        return `${product.name} x${quantity}: ${product.orderDetails}`;
+                    });
+                const message = `Halo, saya mau pesan cookies:\n\n${order.join('\n')}${bundleNotes.length ? `\n\nBundle details:\n${bundleNotes.join('\n')}` : ''}\n\nSubtotal: ${formatPrice(subtotal)}`;
                 checkoutLink.href = `https://wa.me/6288983773559?text=${encodeURIComponent(message)}`;
             }
         }
 
-        document.querySelector('.cookies-grid').addEventListener('click', event => {
+        document.querySelectorAll('.cookies-grid, .bundles-grid').forEach(grid => {
+            grid.addEventListener('click', event => {
             const button = event.target.closest('[data-add-to-cart]');
             if (!button) return;
 
-            const card = button.closest('.cookie-card');
-            const id = card.dataset.productId;
+            const card = button.closest('.cookie-card, .bundle-card');
+            const id = card.dataset.productId || card.dataset.bundleId;
             const product = products.get(id);
             cart.set(id, (cart.get(id) || 0) + 1);
             renderCart();
@@ -355,6 +430,7 @@
                     cartToast.hidden = true;
                 }, 180);
             }, 2400);
+            });
         });
 
         cartItems.addEventListener('click', event => {
