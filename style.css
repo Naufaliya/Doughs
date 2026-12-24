@@ -45,12 +45,16 @@ body::before {
     position: fixed;
     z-index: -1;
     inset: 0;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     background:
         linear-gradient(rgb(32 27 23 / 90%), rgb(32 27 23 / 90%)),
         url("doughs.jpeg") center / cover no-repeat;
+    background-color: var(--paper);
     background-attachment: scroll;
     content: "";
     pointer-events: none;
+    will-change: transform;
 }
 
 button,
@@ -1409,6 +1413,11 @@ img {
 @media (max-width: 680px) {
     html {
         scroll-padding-top: 130px;
+    }
+
+    body::before {
+        inset: 0 0 auto;
+        height: 100vh;
     }
 
     .header-inner {
