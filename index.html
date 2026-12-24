@@ -1,185 +1,470 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobiledoughs.css" media="(max-width: 480px)">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dough's Pantry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#201b17">
+    <meta name="description" content="Thoughtfully baked cookies from Dough's Pantry. Find your favourite and order fresh cookies through WhatsApp.">
+    <title>Dough's Pantry — Thoughtfully Baked Cookies</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Geomini:wght@200..800&family=Kalnia:wght@100..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Yuyu&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobiledoughs.css" media="(max-width: 480px)">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="hero-section">
-        <div class="overlay"></div>
-        <h2 class="brand-title">Dough's Pantry</h2>
-        <div class="hero-content">
-            <h1 class="hero-text">Thoughtfully baked<br>Freshly packed<br>Made to be shared</h1>
-            <div class="social-icons">
-                <a href="https://www.instagram.com/doughspantry/" target="_blank">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://www.tiktok.com/@doughspantry?_r=1&_t=ZS-980maBvA904" target="_blank">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
-            </div>
+    <header class="site-header" id="top">
+        <div class="header-inner">
+            <a class="brand header-brand" href="#top" aria-label="Dough's Pantry, home">
+                <img class="brand-mascot" src="mascot.png" alt="" width="40" height="46">
+                <span class="brand-lockup">
+                    <span class="brand-name">DOUGH'S<span class="brand-period">.</span></span>
+                    <span class="brand-caption">MADE TO SHARE</span>
+                </span>
+            </a>
+
+            <button class="bag-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 8h14l1 13H4L5 8Z"></path>
+                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                </svg>
+                <span>Bag</span>
+                <span class="bag-count" id="cart-count">0</span>
+            </button>
         </div>
-    </section>
+    </header>
 
-    <section class="cookies-section">
-        <h2 class="section-title">Our cookies</h2>
-        <div class="cookies-grid">
-            <div class="cookie-card">
-                <img src="original.png" alt="Original Choco Chip" class="cookie-image-placeholder">
-                <div class="cookie-overlay-text">
-                    <h3 class="cookie-name">Original Choco Chip</h3>
-                    <p class="cookie-desc">Choco chips, brown butter</p>
-                </div>
-                <div class="cookie-bottom">
-                    <span class="cookie-price">Rp7.500</span>
-                    <a href="https://wa.me/6288983773559?text=Halo%2C%20saya%20mau%20pesan%20cookies" class="order-btn">Order Now</a>
-                </div>
+    <main id="main">
+        <section class="story-section" id="story" aria-labelledby="story-title">
+            <div class="story-copy">
+                <h2 id="story-title">
+                    <span class="story-slogan-typing" aria-hidden="true">Thoughtfully baked.</span>
+                    <span class="story-slogan-static">Thoughtfully baked. Freshly packed. Made to be shared.</span>
+                </h2>
             </div>
-        
-            <div class="cookie-card">
-                <img src="double.png" alt="Double Choco Chip" class="cookie-image-placeholder">
-                <div class="cookie-overlay-text">
-                    <h3 class="cookie-name">Double Choco Chip</h3>
-                    <p class="cookie-desc">Dark cocoa, choco chunks</p>
-                </div>
-                <div class="cookie-bottom">
-                    <span class="cookie-price">Rp9.000</span>
-                    <a href="https://wa.me/6288983773559?text=Halo%2C%20saya%20mau%20pesan%20cookies" class="order-btn">Order Now</a>
-                </div>
+            <div class="story-image">
+                <img src="fotokukis-feature.png" alt="Chocolate chip cookie with chunks of chocolate" width="1200" height="1200" loading="lazy" decoding="async">
+                <span class="story-stamp">
+                    <img src="mascot.png" alt="Dough's Pantry dough mascot" width="390" height="460" loading="lazy" decoding="async">
+                </span>
             </div>
-        
-            <div class="cookie-card">
-                <img src="oreo.png" alt="Oreo Cookies" class="cookie-image-placeholder">
-                <div class="cookie-overlay-text">
-                    <h3 class="cookie-name">Oreo Cookies</h3>
-                    <p class="cookie-desc">Oreo, cream cheese</p>
-                </div>
-                <div class="cookie-bottom">
-                    <span class="cookie-price">Rp9.000</span>
-                    <a href="https://wa.me/6288983773559?text=Halo%2C%20saya%20mau%20pesan%20cookies" class="order-btn">Order Now</a>
-                </div>
-            </div>
-        
-            <div class="cookie-card">
-                <img src="matcha.png" alt="Matcha Cookies" class="cookie-image-placeholder">
-                <div class="cookie-overlay-text">
-                    <h3 class="cookie-name">Matcha Cookies</h3>
-                    <p class="cookie-desc">Matcha, white chocolate</p>
-                </div>
-                <div class="cookie-bottom">
-                    <span class="cookie-price">Rp9.000</span>
-                    <a href="https://wa.me/6288983773559?text=Halo%2C%20saya%20mau%20pesan%20cookies" class="order-btn">Order Now</a>
-                </div>
-            </div>
-        
-            <div class="cookie-card">
-                <img src="rv.png" alt="Red Velvet Cheese" class="cookie-image-placeholder">
-                <div class="cookie-overlay-text">
-                    <h3 class="cookie-name">Red Velvet</h3>
-                    <p class="cookie-desc">Red velvet, cream cheese</p>
-                </div>
-                <div class="cookie-bottom">
-                    <span class="cookie-price">Rp9.000</span>
-                    <a href="https://wa.me/6288983773559?text=Halo%2C%20saya%20mau%20pesan%20cookies" class="order-btn">Order Now</a>
-                </div>
-            </div>
-        </div>
-    </section>
+            <p class="story-lead">Born from a perfected homemade recipe, every batch is crafted to deliver that irresistible golden crunch on the outside and soft, chewy center on the inside.</p>
+            <a class="button button-dark story-cta" href="#cookies">
+                Meet the cookies
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13M10 4l6 6-6 6"></path></svg>
+            </a>
+        </section>
 
-    <section class="how-made-section">
-        <div class="how-made-container">
-            <img src="fotokukis.png" alt="Cookie Dough" class="how-made-image decor-left">
-            <div class="how-made-content">
-                <h2 class="section-title">How It's Made<br><span class="subtitle">The Dough's Way</span></h2>
-                <div class="text-box">
-                    <p>Semua berawal dari resep rumahan yang terus disempurnakan. Kami memilih bahan-bahan terbaik, dari cokelat premium hingga mentega asli, dan mengolahnya dengan resep rahasia ala Dough's Pantry. Setiap cookies dipanggang secukupnya, sampai warnanya keemasan sempurna, teksturnya pas, dan rasanya bikin kamu pengen nambah terus.</p>
+        <section class="cookies-section section-wrap" id="cookies" aria-labelledby="cookies-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="cookies-title">Meet your new<br class="mobile-break"> favourite.</h2>
                 </div>
             </div>
-            <img src="fotokukis.png" alt="Cookie Dough" class="how-made-image decor-right">
-        </div>
-    </section>
 
-    <section class="testimonials-baker-section">
-        <div class="testimonials-top">
-            <div class="testimonial-cards">
-                <h2 class="section-title-serif">What people<br>are saying</h2>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
+            <div class="cookies-grid" role="region" aria-label="Cookie selection. Scroll horizontally to explore all five flavours." tabindex="0">
+                <article class="cookie-card" data-product-id="original" data-price="7500">
+                    <div class="cookie-image-frame">
+                        <img src="original-product.jpg" alt="Original Choco Chip cookie" width="280" height="480" loading="lazy" decoding="async">
+                        <div class="cookie-details">
+                            <h3 class="cookie-name">Original Choco Chip</h3>
+                            <p class="cookie-desc">Choco chips, brown butter</p>
+                            <span class="cookie-price">Rp7.500</span>
+                            <div class="cookie-buy-row">
+                                <button class="add-button" type="button" data-add-to-cart aria-label="Add Original Choco Chip to bag"><span>Add to bag</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cookie-card" data-product-id="double" data-price="9000">
+                    <div class="cookie-image-frame">
+                        <img src="double-product.jpg" alt="Double Choco Chip cookie" width="280" height="480" loading="lazy" decoding="async">
+                        <div class="cookie-details">
+                            <h3 class="cookie-name">Double Choco Chip</h3>
+                            <p class="cookie-desc">Dark cocoa, choco chunks</p>
+                            <span class="cookie-price">Rp9.000</span>
+                            <div class="cookie-buy-row">
+                                <button class="add-button" type="button" data-add-to-cart aria-label="Add Double Choco Chip to bag"><span>Add to bag</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cookie-card" data-product-id="oreo" data-price="9000">
+                    <div class="cookie-image-frame">
+                        <img src="oreo-product.jpg" alt="Oreo cookie" width="280" height="480" loading="lazy" decoding="async">
+                        <div class="cookie-details">
+                            <h3 class="cookie-name">Oreo Cookies</h3>
+                            <p class="cookie-desc">Oreo, cream cheese</p>
+                            <span class="cookie-price">Rp9.000</span>
+                            <div class="cookie-buy-row">
+                                <button class="add-button" type="button" data-add-to-cart aria-label="Add Oreo Cookies to bag"><span>Add to bag</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cookie-card" data-product-id="matcha" data-price="9000">
+                    <div class="cookie-image-frame">
+                        <img src="matcha-product.jpg" alt="Matcha cookie" width="280" height="480" loading="lazy" decoding="async">
+                        <div class="cookie-details">
+                            <h3 class="cookie-name">Matcha Cookies</h3>
+                            <p class="cookie-desc">Matcha, white chocolate</p>
+                            <span class="cookie-price">Rp9.000</span>
+                            <div class="cookie-buy-row">
+                                <button class="add-button" type="button" data-add-to-cart aria-label="Add Matcha Cookies to bag"><span>Add to bag</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cookie-card" data-product-id="red-velvet" data-price="9000">
+                    <div class="cookie-image-frame">
+                        <img src="rv-product.jpg" alt="Red Velvet cookie" width="280" height="480" loading="lazy" decoding="async">
+                        <div class="cookie-details">
+                            <h3 class="cookie-name">Red Velvet</h3>
+                            <p class="cookie-desc">Red velvet, cream cheese</p>
+                            <span class="cookie-price">Rp9.000</span>
+                            <div class="cookie-buy-row">
+                                <button class="add-button" type="button" data-add-to-cart aria-label="Add Red Velvet to bag"><span>Add to bag</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="testimonials-section section-wrap" id="kind-words" aria-labelledby="reviews-title">
+            <div class="section-heading reviews-heading">
+                <div>
+                    <h2 id="reviews-title">Kind words,<br class="mobile-break"> shared.</h2>
+                </div>
+            </div>
+            <div class="testimonials-grid">
+                <svg class="review-threads" aria-hidden="true" focusable="false" role="presentation">
+                    <path class="review-thread-main"></path>
+                    <path class="review-thread-cross"></path>
+                </svg>
+                <blockquote class="testimonial-card review-card-1">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
                     <p>Wenak banget kukisnyaaaa pas, teksturnya lembut, nagihin banget bakal order lagi sih ini</p>
-                </div>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
-                    <p>ENAK BANGET SUMPAH</p>
-                </div>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
-                    <p>Enaakk bgttt ciusss</p>
-                </div>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
+                </blockquote>
+                <blockquote class="testimonial-card review-card-2">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
                     <p>Kemarin kan aku pesen yang original, nah rasanya tu bukan yang manis banget, tapi manisnya masih masuk di aku</p>
-                </div>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
-                    <p>GIVE ME ALL YOUR COOKIE MRS, CAUSE I WANT THEM ALL(｡ω｡)</p>
-                </div>
-                <div class="testi-card">
-                    <span class="quote-mark">"</span>
-                    <p>Serius, serius banget. Cookiesnya itu mwantap</p>
-                </div>
+                </blockquote>
+                <blockquote class="testimonial-card review-card-3">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>Enak bangettt, udah kayak yang di mall mall. Rasa manisnya pas, ga kemanisan, sukaa</p>
+                </blockquote>
+                <blockquote class="testimonial-card review-card-4">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>ENAAKK, aku sih naksir bgt mam nya. Ga pelit cokelatnya naksir. 10000000/100</p>
+                </blockquote>
+                <blockquote class="testimonial-card review-card-5">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>Tbh, dari awal makan testernya udah suka... Tipe cookies nya yg ga kemanisan, lembut gitu di mulut langsung lumerr. Mau banget borong rasa lain</p>
+                </blockquote>
+                <blockquote class="testimonial-card review-card-6">
+                    <span class="review-pin" aria-hidden="true"></span>
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p>Literally best cookies ever?? Teksturnya itu lohh, luar crispy dalem chewy, PERFECT COMBO. udh order 2x dan bakal terus order, no debat</p>
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-main">
+            <div>
+                <a class="brand footer-brand" href="#top" aria-label="Dough's Pantry, back to top">
+                    <span class="brand-name">DOUGH'S<span class="brand-period">.</span></span>
+                    <span class="brand-caption">COOKIES MADE TO SHARE</span>
+                </a>
+            </div>
+            <div class="footer-links">
+                <p class="footer-label">COME SAY HI</p>
+                <a href="https://www.instagram.com/doughspantry/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+                <a href="https://www.tiktok.com/@doughspantry?_r=1&amp;_t=ZS-980maBvA904" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+                <a href="https://wa.me/6288983773559" target="_blank" rel="noopener noreferrer">Order on WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
         </div>
-    
-        <div class="testimonial-cards-row2">
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Enak bangettt, udah kayak yang di mall mall. Rasa manisnya pas, ga kemanisan, sukaa</p>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> Dough's Pantry</span>
+        </div>
+    </footer>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-panel">
+            <div class="cart-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> YOUR LITTLE LINE-UP</p>
+                    <h2 id="cart-title">Your cookie bag</h2>
+                </div>
+                <button class="cart-close" type="button" data-close-cart aria-label="Close shopping bag">
+                    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+                </button>
             </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Enakkk bangettt plsss, manis tapi ga kemanisan terus lembut bgttt lop bgttt</p>
-            </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>ENAAKK, aku sih naksir bgt mam nya. Ga pelit cokelatnya naksir. 10000000/100</p>
-            </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Worth... Suka... Naksir...</p>
-            </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Tbh, dari awal makan testernya udah suka... Tipe cookies nya yg ga kemanisan, lembut gitu di mulut langsung lumerr. Mau banget borong rasa lain</p>
-            </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Mantull rasanya...</p>
-            </div>
-            <div class="testi-card">
-                <span class="quote-mark">"</span>
-                <p>Literally best cookies ever?? Teksturnya itu lohh, luar crispy dalem chewy, PERFECT COMBO. udh order 2x dan bakal terus order, no debat</p>
+            <p class="cart-empty" id="cart-empty">Your bag is waiting for something lovely.</p>
+            <ul class="cart-items" id="cart-items" aria-label="Items in your shopping bag"></ul>
+            <div class="cart-summary" id="cart-summary" hidden>
+                <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">Rp0</strong></div>
+                <p class="cart-note">You’ll confirm the order with us on WhatsApp.</p>
+                <a class="button button-dark checkout-button" id="checkout-link" href="#" target="_blank" rel="noopener noreferrer">
+                    Continue on WhatsApp
+                    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13M10 4l6 6-6 6"></path></svg>
+                </a>
             </div>
         </div>
-        
+    </dialog>
+
+    <div class="cart-toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
     <script>
-        const revealElements = document.querySelectorAll('.cookie-card, .testi-card');
-    
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal');
-                }
+        const productCards = [...document.querySelectorAll('.cookie-card')];
+        const products = new Map(productCards.map(card => [
+            card.dataset.productId,
+            {
+                id: card.dataset.productId,
+                name: card.querySelector('.cookie-name').textContent.trim(),
+                price: Number(card.dataset.price),
+                image: card.querySelector('img').getAttribute('src')
+            }
+        ]));
+        const cart = new Map();
+        const cartDialog = document.querySelector('#cart-dialog');
+        const cartItems = document.querySelector('#cart-items');
+        const cartCount = document.querySelector('#cart-count');
+        const cartEmpty = document.querySelector('#cart-empty');
+        const cartSummary = document.querySelector('#cart-summary');
+        const cartSubtotal = document.querySelector('#cart-subtotal');
+        const checkoutLink = document.querySelector('#checkout-link');
+        const cartToast = document.querySelector('#cart-toast');
+        let toastTimeout;
+        let toastHideTimeout;
+        const formatPrice = amount => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
+
+        function renderCart() {
+            const entries = [...cart.entries()];
+            const itemCount = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+            const subtotal = entries.reduce((sum, [id, quantity]) => sum + products.get(id).price * quantity, 0);
+
+            cartCount.textContent = itemCount;
+            cartEmpty.hidden = entries.length > 0;
+            cartSummary.hidden = entries.length === 0;
+            cartSubtotal.textContent = formatPrice(subtotal);
+            cartItems.replaceChildren();
+
+            entries.forEach(([id, quantity]) => {
+                const product = products.get(id);
+                const item = document.createElement('li');
+                item.className = 'cart-item';
+
+                const image = document.createElement('img');
+                image.src = product.image;
+                image.alt = '';
+                image.width = 56;
+                image.height = 72;
+
+                const details = document.createElement('div');
+                details.className = 'cart-item-details';
+
+                const name = document.createElement('strong');
+                name.textContent = product.name;
+                const price = document.createElement('span');
+                price.textContent = formatPrice(product.price * quantity);
+                details.append(name, price);
+
+                const controls = document.createElement('div');
+                controls.className = 'quantity-controls';
+
+                const decrease = document.createElement('button');
+                decrease.type = 'button';
+                decrease.dataset.cartAction = 'decrease';
+                decrease.dataset.productId = id;
+                decrease.setAttribute('aria-label', `Remove one ${product.name}`);
+                decrease.textContent = '−';
+
+                const count = document.createElement('span');
+                count.textContent = quantity;
+                count.setAttribute('aria-label', `Quantity ${quantity}`);
+
+                const increase = document.createElement('button');
+                increase.type = 'button';
+                increase.dataset.cartAction = 'increase';
+                increase.dataset.productId = id;
+                increase.setAttribute('aria-label', `Add one ${product.name}`);
+                increase.textContent = '+';
+
+                controls.append(decrease, count, increase);
+
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'remove-item';
+                remove.dataset.cartAction = 'remove';
+                remove.dataset.productId = id;
+                remove.textContent = 'Remove';
+
+                item.append(image, details, controls, remove);
+                cartItems.append(item);
             });
-        }, { threshold: 0.2 }); // muncul kalau 20% card udah kelihatan
-    
-        revealElements.forEach(el => observer.observe(el));
+
+            if (entries.length > 0) {
+                const order = entries.map(([id, quantity]) => {
+                    const product = products.get(id);
+                    return `${product.name} x${quantity} — ${formatPrice(product.price * quantity)}`;
+                });
+                const message = `Halo, saya mau pesan cookies:\n\n${order.join('\n')}\n\nSubtotal: ${formatPrice(subtotal)}`;
+                checkoutLink.href = `https://wa.me/6288983773559?text=${encodeURIComponent(message)}`;
+            }
+        }
+
+        document.querySelector('.cookies-grid').addEventListener('click', event => {
+            const button = event.target.closest('[data-add-to-cart]');
+            if (!button) return;
+
+            const card = button.closest('.cookie-card');
+            const id = card.dataset.productId;
+            const product = products.get(id);
+            cart.set(id, (cart.get(id) || 0) + 1);
+            renderCart();
+            button.classList.remove('is-bubbling');
+            void button.offsetWidth;
+            button.classList.add('is-bubbling');
+            window.clearTimeout(toastTimeout);
+            window.clearTimeout(toastHideTimeout);
+            cartToast.textContent = `${product.name} added to your bag · ${cartCount.textContent} item${cartCount.textContent === '1' ? '' : 's'}`;
+            cartToast.hidden = false;
+            requestAnimationFrame(() => cartToast.classList.add('is-visible'));
+            toastTimeout = window.setTimeout(() => {
+                cartToast.classList.remove('is-visible');
+                toastHideTimeout = window.setTimeout(() => {
+                    cartToast.hidden = true;
+                }, 180);
+            }, 2400);
+        });
+
+        cartItems.addEventListener('click', event => {
+            const button = event.target.closest('[data-cart-action]');
+            if (!button) return;
+
+            const { cartAction, productId } = button.dataset;
+            const quantity = cart.get(productId);
+            if (cartAction === 'remove' || (cartAction === 'decrease' && quantity === 1)) {
+                cart.delete(productId);
+            } else if (cartAction === 'decrease') {
+                cart.set(productId, quantity - 1);
+            } else if (cartAction === 'increase') {
+                cart.set(productId, quantity + 1);
+            }
+            renderCart();
+        });
+
+        document.querySelector('.bag-trigger').addEventListener('click', () => cartDialog.showModal());
+        document.querySelector('[data-close-cart]').addEventListener('click', () => cartDialog.close());
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && cartDialog.open) cartDialog.close();
+        });
+        cartDialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            cartDialog.close();
+        });
+        cartDialog.addEventListener('click', event => {
+            if (event.target === cartDialog) cartDialog.close();
+        });
+        document.querySelector('#current-year').textContent = new Date().getFullYear();
+        renderCart();
+
+        const reviewsGrid = document.querySelector('.testimonials-grid');
+        const reviewPins = [...reviewsGrid.querySelectorAll('.review-pin')];
+        const reviewThreads = reviewsGrid.querySelector('.review-threads');
+        const mainThread = reviewThreads.querySelector('.review-thread-main');
+        const crossThread = reviewThreads.querySelector('.review-thread-cross');
+
+        function drawReviewThreads() {
+            const gridRect = reviewsGrid.getBoundingClientRect();
+            if (!gridRect.width || !gridRect.height) return;
+
+            const points = reviewPins.map(pin => {
+                const pinRect = pin.getBoundingClientRect();
+                return [
+                    pinRect.left + pinRect.width / 2 - gridRect.left,
+                    pinRect.top + pinRect.height / 2 - gridRect.top
+                ];
+            });
+            const pathFor = indices => indices
+                .map((index, pointIndex) => `${pointIndex ? 'L' : 'M'}${points[index][0]} ${points[index][1]}`)
+                .join(' ');
+
+            reviewThreads.setAttribute('viewBox', `0 0 ${gridRect.width} ${gridRect.height}`);
+            mainThread.setAttribute('d', pathFor([0, 1, 2, 3, 4]));
+            crossThread.setAttribute('d', `${pathFor([1, 4])} ${pathFor([3, 5])}`);
+        }
+
+        drawReviewThreads();
+        if ('ResizeObserver' in window) {
+            const reviewResizeObserver = new ResizeObserver(drawReviewThreads);
+            reviewResizeObserver.observe(reviewsGrid);
+            reviewPins.forEach(pin => reviewResizeObserver.observe(pin.parentElement));
+        } else {
+            window.addEventListener('resize', drawReviewThreads);
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawReviewThreads);
+
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const reviewObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('review-reveal-pending');
+                        reviewObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.14 });
+
+            document.querySelectorAll('.testimonial-card').forEach(card => {
+                card.classList.add('review-reveal-pending');
+                reviewObserver.observe(card);
+            });
+        }
+
+        const storyTitle = document.querySelector('#story-title');
+        const typingSlogan = storyTitle.querySelector('.story-slogan-typing');
+        const sloganPhrases = ['Thoughtfully baked.', 'Freshly packed.', 'Made to be shared.'];
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            storyTitle.classList.add('is-typing');
+            let phraseIndex = 0;
+            let characterIndex = 0;
+            let deleting = false;
+
+            const typeNextCharacter = () => {
+                const phrase = sloganPhrases[phraseIndex];
+                characterIndex += deleting ? -1 : 1;
+                typingSlogan.textContent = phrase.slice(0, characterIndex);
+
+                let delay = deleting ? 38 : 72;
+                if (!deleting && characterIndex === phrase.length) {
+                    deleting = true;
+                    delay = 1400;
+                } else if (deleting && characterIndex === 0) {
+                    deleting = false;
+                    phraseIndex = (phraseIndex + 1) % sloganPhrases.length;
+                    delay = 300;
+                }
+
+                window.setTimeout(typeNextCharacter, delay);
+            };
+
+            typeNextCharacter();
+        }
     </script>
-</section>
+</body>
+</html>
