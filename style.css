@@ -640,7 +640,7 @@ img {
     align-items: start;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, auto);
-    gap: 72px 92px;
+    gap: 60px 76px;
     width: min(100%, 800px);
     margin-inline: auto;
     padding: 38px 16px 70px;
@@ -707,7 +707,7 @@ img {
 .review-card-2 {
     grid-area: 1 / 2;
     width: 80%;
-    margin-top: 62px;
+    margin-top: 56px;
     justify-self: end;
     --pin-position: 14%;
     --review-tilt: 1.8deg;
@@ -726,7 +726,7 @@ img {
 .review-card-4 {
     grid-area: 2 / 2;
     width: 78%;
-    margin-top: 82px;
+    margin-top: 74px;
     justify-self: start;
     --pin-position: 18%;
     --review-tilt: -2.2deg;
@@ -746,7 +746,7 @@ img {
 .review-card-6 {
     grid-area: 3 / 1;
     width: 82%;
-    margin-top: 76px;
+    margin-top: 68px;
     justify-self: end;
     --pin-position: 84%;
     --review-tilt: -1.6deg;
@@ -1094,7 +1094,7 @@ img {
 
     .testimonials-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 72px 58px;
+        gap: 60px 48px;
         width: min(100%, 660px);
         padding: 34px 12px 60px;
     }
@@ -1105,7 +1105,7 @@ img {
 
     .review-card-2 {
         width: 82%;
-        margin-top: 54px;
+        margin-top: 48px;
     }
 
     .review-card-3 {
@@ -1115,7 +1115,7 @@ img {
 
     .review-card-4 {
         width: 80%;
-        margin-top: 68px;
+        margin-top: 60px;
     }
 
     .review-card-5 {
@@ -1125,7 +1125,7 @@ img {
 
     .review-card-6 {
         width: 84%;
-        margin-top: 64px;
+        margin-top: 57px;
     }
 }
 
@@ -1276,7 +1276,7 @@ img {
     .testimonials-grid {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(6, auto);
-        gap: 52px 0;
+        gap: 42px 0;
         width: 100%;
         margin-inline: auto;
         padding: 28px 8px 48px;
@@ -1293,7 +1293,7 @@ img {
         grid-area: auto;
         width: 80%;
         justify-self: end;
-        margin: 14px 2% 0 0;
+        margin: 11px 2% 0 0;
     }
 
     .review-card-3 {
@@ -1307,7 +1307,7 @@ img {
         grid-area: auto;
         width: 78%;
         justify-self: end;
-        margin: 18px 2% 0 0;
+        margin: 14px 2% 0 0;
     }
 
     .review-card-5 {
@@ -1322,7 +1322,7 @@ img {
         grid-area: auto;
         width: 82%;
         justify-self: end;
-        margin: 16px 4% 0 0;
+        margin: 13px 4% 0 0;
         --pin-position: 14%;
     }
 
