@@ -26,13 +26,14 @@
                 </span>
             </a>
 
-            <button class="bag-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                </svg>
-                <span>Bag</span>
-                <span class="bag-count" id="cart-count">0</span>
+            <button class="bag-trigger" type="button" aria-label="Open shopping bag" aria-haspopup="dialog" aria-controls="cart-dialog">
+                <span class="bag-icon-wrap">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z"></path>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                    </svg>
+                    <span class="bag-count" id="cart-count">0</span>
+                </span>
             </button>
         </div>
     </header>
@@ -155,7 +156,7 @@
                         <div class="bundle-details">
                             <h3 class="bundle-name visually-hidden">Pantry Picks</h3>
                             <p class="bundle-contents">2 Original + 1 Pantry Special</p>
-                            <p class="bundle-flavours">Choose your pantry special in the bag.</p>
+                            <p class="bundle-flavours">Choose your Pantry Special in the bag.</p>
                             <div class="bundle-pricing">
                                 <span class="bundle-original-price">Rp24.000</span>
                                 <strong class="bundle-price">Rp22.000</strong>
@@ -171,7 +172,7 @@
                         <div class="bundle-details">
                             <h3 class="bundle-name visually-hidden">Sweet Stash</h3>
                             <p class="bundle-contents">2 Original + 2 Pantry Specials</p>
-                            <p class="bundle-flavours">Choose your pantry specials in the bag.</p>
+                            <p class="bundle-flavours">Choose your Pantry Special in the bag.</p>
                             <div class="bundle-pricing">
                                 <span class="bundle-original-price">Rp33.000</span>
                                 <strong class="bundle-price">Rp31.000</strong>
@@ -187,7 +188,7 @@
                         <div class="bundle-details">
                             <h3 class="bundle-name visually-hidden">Pantry Specials</h3>
                             <p class="bundle-contents">1 Original + 4 Pantry Specials</p>
-                            <p class="bundle-flavours">Choose your pantry specials in the bag.</p>
+                            <p class="bundle-flavours">Choose your Pantry Special in the bag.</p>
                             <div class="bundle-pricing">
                                 <span class="bundle-original-price">Rp43.500</span>
                                 <strong class="bundle-price">Rp41.000</strong>
@@ -249,7 +250,7 @@
             <div>
                 <a class="brand footer-brand" href="#top" aria-label="Dough's Pantry, back to top">
                     <span class="brand-name">DOUGH'S<span class="brand-period">.</span></span>
-                    <span class="brand-caption">COOKIES MADE TO SHARE</span>
+                    <span class="brand-caption">MADE TO SHARE</span>
                 </a>
             </div>
             <div class="footer-links">
@@ -318,6 +319,46 @@
         let toastHideTimeout;
         const formatPrice = amount => `Rp${new Intl.NumberFormat('id-ID').format(amount)}`;
 
+        function animateProductToBag(card, product) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const source = card.querySelector('.cookie-image-frame > img, .bundle-image');
+            const bagIcon = document.querySelector('.bag-icon-wrap');
+            const bagCount = document.querySelector('.bag-count');
+            if (!source || !bagIcon) return;
+
+            const sourceRect = source.getBoundingClientRect();
+            const targetRect = bagIcon.getBoundingClientRect();
+            const startX = sourceRect.left + sourceRect.width / 2;
+            const startY = sourceRect.top + sourceRect.height / 2;
+            const endX = targetRect.left + targetRect.width / 2;
+            const endY = targetRect.top + targetRect.height / 2;
+            const deltaX = endX - startX;
+            const deltaY = endY - startY;
+            const flyer = document.createElement('img');
+            flyer.className = 'cart-fly-image';
+            flyer.src = product.image;
+            flyer.alt = '';
+            flyer.style.left = `${startX}px`;
+            flyer.style.top = `${startY}px`;
+            document.body.append(flyer);
+
+            const midX = deltaX * 0.55;
+            const midY = deltaY * 0.55 - 55;
+            const animation = flyer.animate([
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${midX}px), calc(-50% + ${midY}px)) scale(0.62)`, opacity: 0.95, offset: 0.58 },
+                { transform: `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(0.16)`, opacity: 0.2 }
+            ], { duration: 680, easing: 'cubic-bezier(0.2, 0.7, 0.25, 1)' });
+            animation.onfinish = () => flyer.remove();
+
+            if (bagCount) {
+                bagCount.classList.remove('is-bumping');
+                void bagCount.offsetWidth;
+                bagCount.classList.add('is-bumping');
+            }
+        }
+
         function renderCart() {
             const entries = [...cart.entries()];
             const itemCount = entries.reduce((sum, [, line]) => sum + line.quantity, 0);
@@ -359,8 +400,8 @@
                         const select = document.createElement('select');
                         select.dataset.cartKey = cartKey;
                         select.dataset.flavourIndex = index;
-                        select.setAttribute('aria-label', `${product.name}, Varian ${index + 1}`);
-                        select.add(new Option(`Varian ${index + 1}`, ''));
+                        select.setAttribute('aria-label', `${product.name}, Pantry Special ${index + 1}`);
+                        select.add(new Option('Varian', ''));
                         pantryFlavours.forEach(option => select.add(new Option(option, option)));
                         select.value = flavour;
                         picker.append(select);
@@ -434,6 +475,7 @@
             const card = button.closest('.cookie-card, .bundle-card');
             const id = card.dataset.productId || card.dataset.bundleId;
             const product = products.get(id);
+            animateProductToBag(card, product);
             const currentLine = cart.get(id);
             cart.set(id, {
                 productId: id,
@@ -498,7 +540,16 @@
             if (checkoutLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
         });
 
-        document.querySelector('.bag-trigger').addEventListener('click', () => cartDialog.showModal());
+        let pageScrollY = 0;
+        document.querySelector('.bag-trigger').addEventListener('click', () => {
+            pageScrollY = window.scrollY;
+            document.documentElement.classList.add('cart-open');
+            cartDialog.showModal();
+        });
+        cartDialog.addEventListener('close', () => {
+            document.documentElement.classList.remove('cart-open');
+            window.scrollTo(0, pageScrollY);
+        });
         document.querySelector('[data-close-cart]').addEventListener('click', () => cartDialog.close());
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && cartDialog.open) cartDialog.close();
